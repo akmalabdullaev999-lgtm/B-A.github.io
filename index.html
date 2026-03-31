@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>UniGuide Pro</title>
+
+<style>
+body { margin:0; font-family:Arial; display:flex; background:#f4f6f9;}
+.sidebar { width:220px; background:#fff; padding:20px;}
+.menu a { display:block; padding:10px; margin:5px 0; cursor:pointer;}
+.main { flex:1; padding:30px;}
+.hidden { display:none;}
+.card { background:white; padding:15px; margin:10px 0; border-radius:10px;}
+input { margin:5px 0; padding:8px; width:100%;}
+button { padding:8px; cursor:pointer;}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>UniGuide</h2>
+  <div class="menu">
+    <a onclick="showPage('home')">🏠 <span data-ru="Главная" data-uz="Bosh sahifa">Главная</span></a>
+    <a onclick="showPage('uni')">🎓 <span data-ru="Университеты" data-uz="Universitetlar">Университеты</span></a>
+    <a onclick="showPage('profile')">👤 <span data-ru="Кабинет" data-uz="Kabinet">Кабинет</span></a>
+  </div>
+
+  <button onclick="toggleLang()">RU / UZ</button>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home">
+  <h1 data-ru="Поступления" data-uz="Qabul">Поступления</h1>
+</div>
+
+<!-- UNIVERSITIES -->
+<div id="uni" class="hidden">
+  <h2 data-ru="Университеты" data-uz="Universitetlar">Университеты</h2>
+
+  <div id="uniList"></div>
+
+  <input id="uniName" placeholder="Название университета">
+  <button onclick="addUniversity()">Добавить</button>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="hidden">
+  <h2 data-ru="Личный кабинет" data-uz="Shaxsiy kabinet">Личный кабинет</h2>
+
+  <input id="sat" placeholder="SAT">
+  <input id="ielts" placeholder="IELTS">
+  <input id="uniApply" placeholder="Куда подал">
+
+  <button onclick="saveProfile()">Сохранить</button>
+
+  <div id="myData"></div>
+</div>
+
+</div>
+
+<script>
+let lang = "ru";
+let universities = [];
+let userData = {};
+
+function toggleLang(){
+  lang = lang==="ru"?"uz":"ru";
+  document.querySelectorAll("[data-ru]").forEach(el=>{
+    el.innerText = el.getAttribute("data-"+lang);
+  });
+}
+
+function showPage(page){
+  document.querySelectorAll(".main > div").forEach(d=>d.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function addUniversity(){
+  let name = document.getElementById("uniName").value;
+  universities.push({name:name, students:0});
+
+  renderUni();
+}
+
+function renderUni(){
+  let list = document.getElementById("uniList");
+  list.innerHTML = "";
+
+  universities.forEach(u=>{
+    list.innerHTML += `
+      <div class="card">
+        <h3>${u.name}</h3>
+        <p>Рейтинг поступивших: ${u.students}</p>
+      </div>
+    `;
+  });
+}
+
+function saveProfile(){
+  userData = {
+    sat: document.getElementById("sat").value,
+    ielts: document.getElementById("ielts").value,
+    uni: document.getElementById("uniApply").value
+  };
+
+  document.getElementById("myData").innerHTML = `
+    <div class="card">
+      <p>Анонимный пользователь</p>
+      <p>SAT: ${userData.sat}</p>
+      <p>IELTS: ${userData.ielts}</p>
+      <p>Подал в: ${userData.uni}</p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
